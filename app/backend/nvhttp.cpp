@@ -336,6 +336,11 @@ NvHTTP::getAppList()
                 else if (XML_NAME_EQUALS(name, "ID")) {
                     apps.last().id = xmlReader.readElementText().toInt();
                 }
+                else if (XML_NAME_EQUALS(name, "IDX")) {
+                    // Apollo-based hosts (Vibepollo) send each app's position
+                    // in the host's list, which we use to order the apps.
+                    apps.last().index = xmlReader.readElementText().toInt();
+                }
                 else if (XML_NAME_EQUALS(name, "IsHdrSupported")) {
                     apps.last().hdrSupported = xmlReader.readElementText() == "1";
                 }

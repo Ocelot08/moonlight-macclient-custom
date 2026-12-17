@@ -122,7 +122,12 @@ bool NvComputer::isEqualSerialized(const NvComputer &that) const
 
 void NvComputer::sortAppList()
 {
+    // Follow the host's own order (as Artemis does), then the name. Hosts
+    // that don't send an index leave it at 0, so they stay A to Z.
     std::stable_sort(appList.begin(), appList.end(), [](const NvApp& app1, const NvApp& app2) {
+       if (app1.index != app2.index) {
+           return app1.index < app2.index;
+       }
        return app1.name.toLower() < app2.name.toLower();
     });
 }

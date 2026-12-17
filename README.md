@@ -55,6 +55,9 @@ Any app configured on the host (Sunshine/Vibepollo) can be launched **without ev
 
 Since clicking into a windowed stream captures your mouse like any other input method, a small reminder ("`Ctrl+Alt+Shift+Z` releases your mouse from this window") shows automatically for the whole session whenever running windowed.
 
+### App order follows the host
+Apps are listed in the same order as the host's own list (Vibepollo's app order), the way Artemis on Android shows them, instead of A to Z. The host sends each app's position as an `<IDX>` tag in its app list; apps with the same position are sorted by name. Hosts that don't send it (stock Sunshine, GeForce Experience) keep the usual A to Z order. To change the order, reorder the apps on the host.
+
 ### Battery overlay
 Shows this Mac's battery status while streaming: a small battery icon (outline + a nub, filled to one of four discrete levels — full/half/low/empty — based on the current percentage, not a smooth gauge) plus the percentage itself, top-right corner. A lightning bolt appears inside the icon while charging. On by default (Settings checkbox to turn it off); toggle for just the current session with `Ctrl+Alt+Shift+B`. Refreshes every 15 seconds.
 

@@ -12,6 +12,7 @@ public:
     {
         return id == other.id &&
                 name == other.name &&
+                index == other.index &&
                 hdrSupported == other.hdrSupported &&
                 isAppCollectorGame == other.isAppCollectorGame &&
                 hidden == other.hidden &&
@@ -35,6 +36,9 @@ public:
 
     int id = 0;
     QString name;
+    // The host's position for this app (the applist's <IDX> tag, sent by
+    // Apollo-based hosts such as Vibepollo). 0 when the host doesn't send it.
+    int index = 0;
     bool hdrSupported = false;
     bool isAppCollectorGame = false;
     bool hidden = false;
